@@ -15,8 +15,8 @@
 | 平台 | 下载链接 | 说明 |
 | --- | --- | --- |
 | Windows 10/11 (x64) | [Windows 安装包 (.exe)][windows] | 运行安装程序即可使用。 |
-| macOS 12+（Apple 芯片） | [Apple 芯片 Mac 版 ZIP][mac-arm] | 解压后打开 `Free Block Games.app`。 |
-| macOS 12+（Intel） | [Intel Mac 版 ZIP][mac-intel] | 解压后打开 `Free Block Games.app`。 |
+| macOS 12+（Apple 芯片） | [Apple 芯片 Mac 版 DMG][mac-arm] | 打开 `.dmg` 并将 `Free Block Games.app` 拖入「应用程序」。 |
+| macOS 12+（Intel） | [Intel Mac 版 DMG][mac-intel] | 打开 `.dmg` 并将 `Free Block Games.app` 拖入「应用程序」。 |
 | Android | [Android APK][android] | 安装时如提示请允许未知来源安装。 |
 
 > **开源未签名构建提示**：首次启动时 macOS Gatekeeper 或 Windows SmartScreen 可能会提示未知开发者。本仓库完全开源，你可以直接审查代码或自行编译。
@@ -38,7 +38,7 @@ npm run build    # 构建正式安装包
 [website]: https://freeblockgames.com/?utm_source=github&utm_medium=referral&utm_campaign=free-block-games-readme
 [releases]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest
 [windows]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-windows-x64-setup.exe
-[mac-arm]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-arm64.zip
-[mac-intel]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-x64.zip
+[mac-arm]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-arm64.dmg
+[mac-intel]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-x64.dmg
 [android]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-android-arm64.apk
 [issues]: https://github.com/TideSparrow/free-block-games-desktop/issues

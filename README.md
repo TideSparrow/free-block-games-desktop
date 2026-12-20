@@ -15,8 +15,8 @@ The app uses your system WebView to keep downloads small. The catalog updates li
 | Platform | Download | Notes |
 | --- | --- | --- |
 | Windows 10/11 (x64) | [Windows Installer (.exe)][windows] | Run the installer to launch Free Block Games. |
-| macOS 12+ (Apple silicon) | [Apple silicon ZIP][mac-arm] | Extract and open `Free Block Games.app`. |
-| macOS 12+ (Intel) | [Intel Mac ZIP][mac-intel] | Extract and open `Free Block Games.app`. |
+| macOS 12+ (Apple silicon) | [Apple silicon DMG][mac-arm] | Open the `.dmg` and drag `Free Block Games.app` into Applications. |
+| macOS 12+ (Intel) | [Intel Mac DMG][mac-intel] | Open the `.dmg` and drag `Free Block Games.app` into Applications. |
 | Android | [Android APK][android] | Enable installing from unknown sources if prompted. |
 
 > **Unsigned open-source builds**: macOS Gatekeeper or Windows SmartScreen may show a warning on first launch. You can inspect the full source code in this repository or build it yourself below.
@@ -38,7 +38,7 @@ The app source code uses the [MIT License](LICENSE). The Free Block Games name a
 [website]: https://freeblockgames.com/?utm_source=github&utm_medium=referral&utm_campaign=free-block-games-readme
 [releases]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest
 [windows]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-windows-x64-setup.exe
-[mac-arm]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-arm64.zip
-[mac-intel]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-x64.zip
+[mac-arm]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-arm64.dmg
+[mac-intel]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-macos-x64.dmg
 [android]: https://github.com/TideSparrow/free-block-games-desktop/releases/latest/download/Free-Block-Games-android-arm64.apk
 [issues]: https://github.com/TideSparrow/free-block-games-desktop/issues

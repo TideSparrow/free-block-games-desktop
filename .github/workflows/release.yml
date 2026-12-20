@@ -43,11 +43,14 @@ jobs:
       - run: npm ci
       - run: rustup target add ${{ matrix.target }}
       - run: npm run build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundle }} -- --locked
-      - name: Prepare macOS download
+      - name: Prepare macOS DMG download
         if: runner.os == 'macOS'
         run: |
-          mkdir -p dist
-          ditto -c -k --keepParent "src-tauri/target/${{ matrix.target }}/release/bundle/macos/Free Block Games.app" "dist/Free-Block-Games-macos-${{ matrix.arch }}.zip"
+          mkdir -p dist dmg-stage
+          cp -R "src-tauri/target/${{ matrix.target }}/release/bundle/macos/Free Block Games.app" dmg-stage/
+          ln -s /Applications dmg-stage/Applications
+          hdiutil create -volname "Free Block Games" -srcfolder dmg-stage -ov -format UDZO "dist/Free-Block-Games-macos-${{ matrix.arch }}.dmg"
+          rm -rf dmg-stage
       - name: Prepare Windows download
         if: runner.os == 'Windows'
         shell: bash
@@ -78,6 +81,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
       - name: Verify release version
         run: node -e "if ('v' + require('./package.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"
       - run: npm ci
@@ -92,7 +96,15 @@ jobs:
           echo "$BUILD_TOOLS" >> "$GITHUB_PATH"
           echo "Using SDK=$SDK NDK=$NDK_DIR BUILD_TOOLS=$BUILD_TOOLS"
       - name: Build Android APK
-        run: npx tauri android build --apk --target aarch64
+        run: |
+          for attempt in 1 2 3; do
+            if npx tauri android build --apk --target aarch64; then
+              exit 0
+            fi
+            echo "Android build attempt $attempt failed, retrying in 15s..."
+            sleep 15
+          done
+          exit 1
       - name: Sign and prepare Android APK
         run: |
           mkdir -p dist
@@ -130,7 +142,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           test -s dist/Free-Block-Games-windows-x64-setup.exe
-          test -s dist/Free-Block-Games-macos-arm64.zip
-          test -s dist/Free-Block-Games-macos-x64.zip
+          test -s dist/Free-Block-Games-macos-arm64.dmg
+          test -s dist/Free-Block-Games-macos-x64.dmg
           test -s dist/Free-Block-Games-android-arm64.apk
           gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Free Block Games $GITHUB_REF_NAME" --generate-notes
