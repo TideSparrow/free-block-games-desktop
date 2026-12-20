@@ -1,7 +1,7 @@
 {
   "name": "free-block-games-desktop",
   "productName": "Free Block Games",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Desktop and Android client for Free Block Games.",
   "homepage": "https://freeblockgames.com/",
   "repository": {
