@@ -1,0 +1,21 @@
+[package]
+name = "free-block-games-desktop"
+version = "0.1.0"
+description = "Desktop client for Free Block Games"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "free_block_games_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.7", features = [] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

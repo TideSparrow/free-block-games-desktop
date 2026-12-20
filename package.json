@@ -1,0 +1,23 @@
+{
+  "name": "free-block-games-desktop",
+  "productName": "Free Block Games",
+  "version": "0.1.0",
+  "description": "Desktop and Android client for Free Block Games.",
+  "homepage": "https://freeblockgames.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TideSparrow/free-block-games-desktop.git"
+  },
+  "author": "Free Block Games",
+  "license": "MIT",
+  "scripts": {
+    "start": "tauri dev",
+    "build": "tauri build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6"
+  }
+}
